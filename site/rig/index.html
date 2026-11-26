@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pixelcity Rig — NVIDIA GPU control for Linux</title>
+    <meta
+      name="description"
+      content="Pixelcity Rig is a native Linux app for NVIDIA GPUs: live telemetry, power and clock control, fan control, MangoHud profiles, driver checks and Steam library tools. No account, no telemetry."
+    />
+    <meta name="theme-color" content="#0b0c0e" />
+    <link rel="canonical" href="https://lab.pixelcity.dev/rig/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Pixelcity Rig — NVIDIA GPU control for Linux" />
+    <meta
+      property="og:description"
+      content="Live GPU telemetry, real power and clock controls, MangoHud profiles and update reminders. One native Linux app. Nothing tracked."
+    />
+    <meta property="og:url" content="https://lab.pixelcity.dev/rig/" />
+    <meta property="og:image" content="https://lab.pixelcity.dev/assets/rig-dashboard.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/assets/rig-icon.png" />
+    <link rel="stylesheet" href="/assets/site.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/rig/">
+          <img src="/assets/rig-icon.png" alt="" width="34" height="34" />
+          <span>
+            <strong>Pixelcity Rig</strong>
+            <small>GPU control for Linux</small>
+          </span>
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <a href="#control">Control</a>
+          <a href="#live">Live data</a>
+          <a href="#graphics">Graphics</a>
+          <a href="#downloads">Downloads</a>
+          <a href="https://github.com/Pixelcity-dev/pixelcity-rig">Source</a>
+          <a class="nav-cta" href="/iris/">
+            Iris
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M4 12 12 4M6 4h6v6" />
+            </svg>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="wrap hero">
+        <div class="hero-copy">
+          <p class="kicker">NVIDIA control for Linux · v1.1.0</p>
+          <h1>Your GPU.<br /><span class="accent">Your rules.</span></h1>
+          <p class="lede">
+            Live telemetry, real power and clock control, and MangoHud tuning in one native app.
+            No account. No analytics. No daemon watching you in the background.
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#downloads">
+              Download for Linux
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M8 2v8m0 0 3-3m-3 3L5 7M3 12.5h10" />
+              </svg>
+            </a>
+            <a class="btn" href="https://github.com/Pixelcity-dev/pixelcity-rig">Read the source</a>
+          </div>
+          <ul class="meta-list">
+            <li>AppImage · deb · rpm</li>
+            <li>MIT licensed</li>
+            <li>NVIDIA RTX / GTX</li>
+          </ul>
+        </div>
+        <figure class="hero-visual" style="margin: 0">
+          <div class="device">
+            <img
+              src="/assets/rig-dashboard.png"
+              width="1440"
+              height="900"
+              alt="Pixelcity Rig dashboard showing GPU utilization, VRAM, temperature, board power and a live activity graph"
+            />
+          </div>
+          <div class="live-card" aria-hidden="true">
+            <span class="pulse"></span>
+            <div>
+              <strong>Live · 1 s</strong>
+              <span>RTX 5070 · 47 °C · 57 W</span>
+            </div>
+          </div>
+          <figcaption class="figure-note">
+            Interface preview with sample data. The shipped app reads your hardware locally.
+          </figcaption>
+        </figure>
+      </section>
+
+      <div class="wrap proof" aria-label="Pixelcity Rig at a glance">
+        <div><strong>1 s</strong><span>push-based telemetry</span></div>
+        <div><strong>0</strong><span>accounts or identifiers</span></div>
+        <div><strong>2</strong><span>optional network requests</span></div>
+        <div><strong>MIT</strong><span>source, no lock-in</span></div>
+      </div>
+
+      <section class="section wrap" id="control">
+        <div class="section-head">
+          <p class="eyebrow">Hardware control</p>
+          <h2>Control that is actually wired to the driver.</h2>
+          <p>
+            Every switch maps to nvidia-smi or nvidia-settings. Writes are validated in Rust, sent
+            through a narrow helper, and re-read from the GPU so the screen cannot drift from
+            reality.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M13 2 4.5 13.5H11l-1 8.5L19 10h-6.5L13 2Z" />
+              </svg>
+            </span>
+            <h3>Board power limit</h3>
+            <p>
+              Move the limit inside the vBIOS range, reset to the default, and keep persistence mode
+              on. Lower limits trade peak frame rate for heat and noise.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M4 7h10M18 7h2M4 17h2M10 17h10" />
+                <circle cx="16" cy="7" r="2" />
+                <circle cx="8" cy="17" r="2" />
+              </svg>
+            </span>
+            <h3>Clock offsets</h3>
+            <p>
+              Core and memory offsets through nvidia-settings, with explicit ranges and a reset.
+              These are offsets, not a voltage curve — and the app says so.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="5" y="10" width="14" height="10" rx="2" />
+                <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+              </svg>
+            </span>
+            <h3>Clock lock range</h3>
+            <p>
+              Pin the graphics clock between a minimum and maximum with the NVIDIA driver. Hold
+              steady clocks for consistency, or lower the ceiling to cut heat.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <circle cx="12" cy="12" r="8" />
+                <path d="M12 7v5l3 2" />
+              </svg>
+            </span>
+            <h3>Fan target or auto</h3>
+            <p>
+              Set a manual fan target with the driver’s minimum enforced, or return to the vBIOS
+              curve in one click. Unsupported vBIOSes fail visibly, not silently.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="3" y="4" width="18" height="13" rx="2" />
+                <path d="M8 21h8M12 17v4" />
+              </svg>
+            </span>
+            <h3>MangoHud profile</h3>
+            <p>
+              Build a managed overlay config with detail levels, a frame limit and VSync, then copy
+              the exact Steam launch options. No Steam files are edited behind your back.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M12 3 4 6v6c0 4.4 3.4 7.7 8 9 4.6-1.3 8-4.6 8-9V6l-8-3Z" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
+            </span>
+            <h3>Narrow privilege path</h3>
+            <p>
+              The optional helper is one root-owned script and one sudoers rule for one user. It
+              accepts nine validated operations — never arbitrary sudo.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section section-line wrap" id="live">
+        <div class="split">
+          <div class="split-copy">
+            <p class="eyebrow">Live telemetry</p>
+            <h2>The UI no longer asks the GPU every second.</h2>
+            <p>
+              A Rust sampler reads nvidia-smi on a fixed cadence and pushes each reading to the
+              window as a Tauri event. The interface renders what arrives instead of running its own
+              polling loop.
+            </p>
+            <ul class="checklist">
+              <li>One GPU query per tick; the process list refreshes every fifth tick.</li>
+              <li>History is a fixed 60-sample ring, so memory cannot grow with uptime.</li>
+              <li>A hidden window pauses sampling until it is visible again.</li>
+              <li>1 s, 2 s or 5 s cadence, chosen in Settings and applied in the backend.</li>
+            </ul>
+            <p class="code-chip">gpu-live · 1 000 ms</p>
+          </div>
+
+          <div class="grid-2" aria-label="Live stream properties">
+            <div class="card">
+              <span class="card-tag">Push</span>
+              <h3>One writer</h3>
+              <p>
+                The sampler owns the cadence. The frontend subscribes and cannot create overlapping
+                timers or duplicate nvidia-smi processes.
+              </p>
+            </div>
+            <div class="card">
+              <span class="card-tag">Bounded</span>
+              <h3>60 samples</h3>
+              <p>
+                Utilization, power and temperature history stays at one minute at the default
+                cadence. Older samples are dropped, not accumulated.
+              </p>
+            </div>
+            <div class="card">
+              <span class="card-tag">Quiet</span>
+              <h3>Paused when hidden</h3>
+              <p>
+                Minimize the window and the backend stops sampling. Bring it back and the stream
+                resumes with a fresh reading.
+              </p>
+            </div>
+            <div class="card">
+              <span class="card-tag">Local</span>
+              <h3>No side channel</h3>
+              <p>
+                Telemetry never leaves the machine. There is no cloud dashboard, account sync or
+                background upload.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section wrap" id="graphics">
+        <div class="split reverse">
+          <div class="split-copy">
+            <p class="eyebrow">Graphics profile</p>
+            <h2>MangoHud without the config archaeology.</h2>
+            <p>
+              Choose overlay detail, a frame limit, VSync and GameMode. Pixelcity Rig writes the
+              config and the launch string, then gets out of the way.
+            </p>
+            <ul class="checklist">
+              <li>Managed MangoHud config under ~/.config/pixelcity-rig.</li>
+              <li>No edits to Steam’s own configuration files.</li>
+              <li>Works with Proton and native Vulkan/OpenGL titles.</li>
+              <li>GameMode is optional; the overlay does not require it.</li>
+            </ul>
+            <p class="code-chip">env MANGOHUD_CONFIGFILE=… mangohud gamemoderun %command%</p>
+          </div>
+          <div class="shot-frame">
+            <img
+              src="/assets/rig-graphics.png"
+              width="1440"
+              height="900"
+              alt="Pixelcity Rig Graphics page with MangoHud overlay, frame limit, VSync and GameMode options"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-line wrap">
+        <div class="split">
+          <div class="split-copy">
+            <p class="eyebrow">The control page</p>
+            <h2>Every write is checked, then read back.</h2>
+            <p>
+              Power, fan and clock values are range-checked before they reach the driver. After a
+              change, the app re-reads the GPU instead of trusting the value it just sent.
+            </p>
+            <ul class="checklist">
+              <li>No password prompt after the one-time helper install.</li>
+              <li>pkexec remains the fallback; no password is stored.</li>
+              <li>Reset tuning restores power, offsets, fan mode and clock lock.</li>
+              <li>The app never runs as root and never installs a daemon.</li>
+            </ul>
+            <div class="actions">
+              <a class="btn btn-small" href="https://github.com/Pixelcity-dev/pixelcity-rig#passwordless-gpu-controls">
+                Passwordless setup
+              </a>
+            </div>
+          </div>
+          <div class="shot-frame">
+            <img
+              src="/assets/rig-control.png"
+              width="1440"
+              height="900"
+              alt="Pixelcity Rig GPU Control page with power limit, fan control, clock offsets and clock lock"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section class="section wrap">
+        <div class="privacy-panel">
+          <p class="eyebrow">Privacy by construction</p>
+          <h2>Nothing is tracked. Nothing is remote-controlled.</h2>
+          <p class="lede">
+            Pixelcity Rig is a local utility, not a service. There is no login, no device
+            fingerprint, no usage analytics and no remote command channel. Your GPU data stays on
+            your machine.
+          </p>
+          <div class="fact-grid">
+            <div class="fact">
+              <strong>Reads locally</strong>
+              <span>nvidia-smi, /proc, /sys, lspci, pacman and Steam manifests.</span>
+            </div>
+            <div class="fact">
+              <strong>Two optional requests</strong>
+              <span>NVIDIA’s public Linux driver feed and this site’s update manifest.</span>
+            </div>
+            <div class="fact">
+              <strong>No identifier</strong>
+              <span>The update check is a plain GET. No account, machine ID or query string.</span>
+            </div>
+          </div>
+          <div style="margin-top: 24px" class="actions">
+            <a class="btn btn-small" href="https://github.com/Pixelcity-dev/pixelcity-rig/blob/main/README.md#privacy-and-control">
+              Read the privacy notes
+            </a>
+            <a class="btn btn-small" href="/rig/latest.json">Update manifest</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-line wrap" id="downloads">
+        <div class="section-head">
+          <p class="eyebrow">Downloads</p>
+          <h2>Pick a bundle. Keep the source.</h2>
+          <p>
+            Builds are produced from the public repository and hosted here. The AppImage is the
+            simplest path; deb and rpm are there for package-managed systems.
+          </p>
+        </div>
+
+        <div class="download-grid">
+          <a
+            class="download featured"
+            href="/rig/downloads/Pixelcity-Rig-1.1.0-x86_64.AppImage"
+            download
+          >
+            <span class="format">Recommended · portable</span>
+            <h3>AppImage</h3>
+            <p>One executable, no installation, no root. Extract and run, or keep it in ~/.local/bin.</p>
+            <span class="filename">Pixelcity-Rig-1.1.0-x86_64.AppImage</span>
+            <span class="arrow">
+              Download AppImage
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M8 2v8m0 0 3-3m-3 3L5 7M3 12.5h10" />
+              </svg>
+            </span>
+          </a>
+
+          <a class="download" href="/rig/downloads/pixelcity-rig_1.1.0_amd64.deb" download>
+            <span class="format">Debian · Ubuntu</span>
+            <h3>deb</h3>
+            <p>Installs the desktop entry, icon and binary through your package manager.</p>
+            <span class="filename">pixelcity-rig_1.1.0_amd64.deb</span>
+            <span class="arrow">Download deb →</span>
+          </a>
+
+          <a class="download" href="/rig/downloads/pixelcity-rig-1.1.0-1.x86_64.rpm" download>
+            <span class="format">Fedora · openSUSE</span>
+            <h3>rpm</h3>
+            <p>For RPM-based distributions that prefer a managed system package.</p>
+            <span class="filename">pixelcity-rig-1.1.0-1.x86_64.rpm</span>
+            <span class="arrow">Download rpm →</span>
+          </a>
+        </div>
+
+        <div class="download-meta">
+          <span>Version 1.1.0</span>
+          <span>Linux x86_64</span>
+          <a href="/rig/downloads/SHA256SUMS">SHA-256 checksums</a>
+          <a href="/rig/latest.json">latest.json</a>
+          <a href="https://github.com/Pixelcity-dev/pixelcity-rig/releases">Release notes</a>
+        </div>
+
+        <div class="section-tight">
+          <div class="split">
+            <div class="split-copy">
+              <p class="eyebrow">First run</p>
+              <h2>One driver, one binary, no sign-up.</h2>
+              <ol class="steps">
+                <li>
+                  <span class="num">01</span>
+                  <div>
+                    <h3>Have a working NVIDIA driver</h3>
+                    <p>nvidia-utils supplies nvidia-smi. nvidia-settings is optional and only needed for fan and offset controls.</p>
+                    <code>sudo pacman -S --needed nvidia-utils nvidia-settings</code>
+                  </div>
+                </li>
+                <li>
+                  <span class="num">02</span>
+                  <div>
+                    <h3>Run the AppImage</h3>
+                    <p>Mark it executable and launch. Nothing is installed system-wide.</p>
+                    <code>chmod +x Pixelcity-Rig-1.1.0-x86_64.AppImage &amp;&amp; ./Pixelcity-Rig-1.1.0-x86_64.AppImage</code>
+                  </div>
+                </li>
+                <li>
+                  <span class="num">03</span>
+                  <div>
+                    <h3>Add MangoHud and GameMode when you want them</h3>
+                    <p>The Graphics page builds the profile; those two packages render it at launch time.</p>
+                    <code>sudo pacman -S --needed mangohud gamemode</code>
+                  </div>
+                </li>
+              </ol>
+
+              <div class="note" style="margin-top: 20px">
+                <strong>Update reminders are passive.</strong> Rig checks
+                <span class="mono">/rig/latest.json</span> at launch and every six hours, shows a
+                banner when a newer version exists, and never downloads or installs anything on its
+                own. Dismissals stay on your machine.
+              </div>
+            </div>
+
+            <div>
+              <div class="card">
+                <span class="card-tag">Also included</span>
+                <h3>Drivers, games and system facts</h3>
+                <p style="margin-bottom: 16px">
+                  Compare the installed driver with NVIDIA’s latest Linux release, scan every Steam
+                  library folder, and read kernel, firmware, IOMMU, TPM and CUDA facts without a
+                  separate tool.
+                </p>
+                <ul class="checklist" style="margin-top: 0">
+                  <li>Steam library scan across libraryfolders.vdf entries.</li>
+                  <li>GeForce NOW launcher when the Flatpak is installed.</li>
+                  <li>Copyable system report for bug reports and forum posts.</li>
+                  <li>Light and dark themes, both fully local.</li>
+                </ul>
+              </div>
+
+              <div class="card" style="margin-top: 14px">
+                <span class="card-tag">Boundary</span>
+                <h3>What Linux cannot do</h3>
+                <p>
+                  NVIDIA App is proprietary Windows software. DLSS overrides, RTX HDR, ShadowPlay,
+                  per-game driver profiles and voltage curves are not exposed by the public Linux
+                  driver. Rig names them as unavailable instead of shipping dead switches.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <img src="/assets/rig-icon.png" alt="" width="28" height="28" />
+            <div>
+              <strong>Pixelcity Rig</strong>
+              <span>GPU control, diagnostics and game tuning for Linux.</span>
+            </div>
+          </div>
+          <nav class="footer-links" aria-label="Footer">
+            <div>
+              <strong>Product</strong>
+              <a href="#control">Control</a>
+              <a href="#live">Live telemetry</a>
+              <a href="#downloads">Downloads</a>
+              <a href="/rig/latest.json">Update feed</a>
+            </div>
+            <div>
+              <strong>Source</strong>
+              <a href="https://github.com/Pixelcity-dev/pixelcity-rig">GitHub</a>
+              <a href="https://github.com/Pixelcity-dev/pixelcity-rig/blob/main/README.md">Documentation</a>
+              <a href="https://github.com/Pixelcity-dev/pixelcity-rig/issues">Issues</a>
+            </div>
+            <div>
+              <strong>Pixelcity</strong>
+              <a href="/">Lab</a>
+              <a href="/iris/">Iris</a>
+              <a href="https://pixelcity.dev">pixelcity.dev</a>
+            </div>
+          </nav>
+        </div>
+        <p class="footer-legal">
+          MIT licensed. Copyright 2026 Pixelcity. Pixelcity Rig is independent software and is not
+          affiliated with or endorsed by NVIDIA. NVIDIA, GeForce and GeForce NOW are trademarks of
+          NVIDIA Corporation. MangoHud, GameMode and Steam belong to their respective owners.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Iris — open-source security scanning by Pixelcity</title>
+    <meta
+      name="description"
+      content="Iris is an open-source security toolkit in one static Go binary: secret scanning, SAST, dependency inventory, IaC, Dockerfile checks, DAST, licenses, SBOM and SARIF. Local-first, Apache-2.0."
+    />
+    <meta name="theme-color" content="#0b0c0e" />
+    <link rel="canonical" href="https://lab.pixelcity.dev/iris/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Iris — security scanning that stays local" />
+    <meta
+      property="og:description"
+      content="One static Go binary for secrets, SAST, dependencies, infrastructure, containers and authorized web checks. Apache-2.0."
+    />
+    <meta property="og:url" content="https://lab.pixelcity.dev/iris/" />
+    <meta property="og:image" content="https://lab.pixelcity.dev/assets/iris-scan.svg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/assets/iris-logo.svg" />
+    <link rel="stylesheet" href="/assets/site.css" />
+  </head>
+  <body class="iris-page">
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/iris/">
+          <img src="/assets/iris-logo.svg" alt="" width="34" height="34" />
+          <span>
+            <strong>Iris</strong>
+            <small>Security scanning, locally</small>
+          </span>
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <a href="#scanners">Scanners</a>
+          <a href="#local">Local-first</a>
+          <a href="#install">Install</a>
+          <a href="https://github.com/Pixelcity-dev/iris">Source</a>
+          <a class="nav-cta" href="/rig/">
+            Rig
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M4 12 12 4M6 4h6v6" />
+            </svg>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="wrap hero">
+        <div class="hero-copy">
+          <p class="kicker">Pixelcity Lab · Apache-2.0 · v1.2.0</p>
+          <h1>Find it<br /><span class="accent">before it ships.</span></h1>
+          <p class="lede">
+            Iris scans source code, secrets, dependencies, infrastructure, containers and authorized
+            websites from one static Go binary. Findings stay on your machine unless you choose to
+            publish them.
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#install">
+              Install Iris
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M8 2v8m0 0 3-3m-3 3L5 7M3 12.5h10" />
+              </svg>
+            </a>
+            <a class="btn" href="https://github.com/Pixelcity-dev/iris">View source</a>
+          </div>
+          <ul class="meta-list">
+            <li>One static binary</li>
+            <li>No runtime dependencies</li>
+            <li>Linux · macOS · Windows</li>
+          </ul>
+        </div>
+
+        <div class="terminal" aria-label="Illustrative Iris scan output">
+          <div class="terminal-bar"><i></i><i></i><i></i><span>iris scan ./demo --scanner sast,secrets --no-upload</span></div>
+          <pre><span class="dim">$</span> iris scan ./demo --scanner sast,secrets --no-upload
+<span class="ok">Iris v1.2.0</span> <span class="dim">—</span> scanning ./demo
+
+  secrets  <span class="dim">→</span>  1 finding
+  sast     <span class="dim">→</span>  clean
+
+<span class="ok">Scan completed in 0.00 seconds</span>
+Found 1 issue
+
+<span class="dim">SUMMARY</span>
+  Risk score   <span class="warn">3 · LOW</span>
+  Findings     <span class="warn">1 MEDIUM</span>
+
+<span class="warn">[MEDIUM] Generic Secret</span>
+  File   config.go:3
+  Rule   secrets-generic-secret
+  Fix    Move credentials to environment variables
+         or a secrets manager.
+
+<span class="dim">Example scan · synthetic placeholder, no real secrets</span></pre>
+        </div>
+      </section>
+
+      <div class="wrap proof" aria-label="Iris at a glance">
+        <div><strong>11</strong><span>built-in scanners</span></div>
+        <div><strong>1</strong><span>static binary</span></div>
+        <div><strong>0</strong><span>required accounts</span></div>
+        <div><strong>SARIF</strong><span>native CI output</span></div>
+      </div>
+
+      <section class="section wrap" id="scanners">
+        <div class="section-head">
+          <p class="eyebrow">Coverage</p>
+          <h2>One binary, the checks you actually run.</h2>
+          <p>
+            The built-in scanners are compiled in. There is no language toolchain to install, no
+            remote analysis service, and no finding that depends on an upload.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M8 7 4 12l4 5M16 7l4 5-4 5M14 4l-4 16" />
+              </svg>
+            </span>
+            <h3>SAST</h3>
+            <p>Rule-based checks for common risky patterns in supported source languages. Rules are data and can be overridden per project.</p>
+          </article>
+
+          <article class="card">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5" />
+              </svg>
+            </span>
+            <h3>Secrets</h3>
+            <p>Potential credentials, API keys and private keys in project files, with the file and rule that matched.</p>
+          </article>
+
+          <article class="card">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M4 7h16v13H4zM4 7l2-3h12l2 3M9 12h6" />
+              </svg>
+            </span>
+            <h3>Dependencies</h3>
+            <p>Inventory supported package manifests so you can review what actually ships before it reaches production.</p>
+          </article>
+
+          <article class="card">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M3 6h18M6 6v14h12V6M10 10v6M14 10v6" />
+              </svg>
+            </span>
+            <h3>IaC &amp; Dockerfile</h3>
+            <p>Risky defaults in infrastructure and container configuration: root users, exposed SSH, privileged mode and host networking.</p>
+          </article>
+
+          <article class="card">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" />
+              </svg>
+            </span>
+            <h3>DAST &amp; WebScan</h3>
+            <p>Authorized web targets: TLS, headers, cookies, CORS and selected application exposure checks. Test only what you own.</p>
+          </article>
+
+          <article class="card">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M5 3h10l4 4v14H5zM15 3v4h4M8 12h8M8 16h5" />
+              </svg>
+            </span>
+            <h3>Reports &amp; SBOM</h3>
+            <p>Table, JSON, SARIF, CycloneDX, SPDX, HTML, JUnit XML and CSV. Gate CI with exit codes instead of parsing prose.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section section-line wrap" id="local">
+        <div class="split">
+          <div class="split-copy">
+            <p class="eyebrow">Local-first</p>
+            <h2>Your code is not the price of admission.</h2>
+            <p>
+              Iris runs as a command-line tool on the machine you already trust. Source, manifests
+              and findings stay there; the website scanner and network checks are the only components
+              that make outbound requests, and only to targets you name.
+            </p>
+            <ul class="checklist">
+              <li>No account, API key or cloud project needed for local scans.</li>
+              <li>Optional PixelCity dashboard is opt-in, never the default.</li>
+              <li>Rules ship inside the binary; project rules override by ID.</li>
+              <li>SARIF output drops straight into GitHub Code Scanning.</li>
+            </ul>
+            <div class="actions">
+              <a class="btn btn-small" href="https://pixelcity.top/docs/iris">Documentation</a>
+              <a class="btn btn-small" href="https://github.com/Pixelcity-dev/iris/releases">Releases</a>
+            </div>
+          </div>
+          <div class="grid-2" aria-label="Iris properties">
+            <div class="card">
+              <span class="card-tag">Offline</span>
+              <h3>Scanners compiled in</h3>
+              <p>No sidecar containers, package downloads or language servers at scan time.</p>
+            </div>
+            <div class="card">
+              <span class="card-tag">Fast</span>
+              <h3>Milliseconds</h3>
+              <p>Rule-based checks are quick enough for pre-commit hooks and every pull request.</p>
+            </div>
+            <div class="card">
+              <span class="card-tag">CI</span>
+              <h3>Exit codes and SARIF</h3>
+              <p>Fail the build on severity, publish findings to code scanning, keep the raw JSON.</p>
+            </div>
+            <div class="card">
+              <span class="card-tag">Portable</span>
+              <h3>Four platforms</h3>
+              <p>Linux and macOS on amd64/arm64, Windows on amd64. One checksummed release asset each.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section wrap" id="install">
+        <div class="section-head">
+          <p class="eyebrow">Install</p>
+          <h2>From zero to a SARIF file in three commands.</h2>
+          <p>
+            The installer picks the release asset for your platform, verifies its SHA-256 checksum
+            and installs to <span class="mono">~/.local/bin</span> by default.
+          </p>
+        </div>
+
+        <div class="split">
+          <div>
+            <div class="terminal">
+              <div class="terminal-bar"><i></i><i></i><i></i><span>install and scan</span></div>
+              <pre><span class="dim"># install</span>
+<span class="ok">$</span> curl -fsSL https://cdn.pixelcity.dev/iris/install.sh | sh
+
+<span class="dim"># scan a project locally</span>
+<span class="ok">$</span> iris scan . --scanner sast,sca,secrets
+
+<span class="dim"># publish SARIF to GitHub Code Scanning</span>
+<span class="ok">$</span> iris scan . --format sarif --output results.sarif
+
+<span class="dim"># fail CI on high severity</span>
+<span class="ok">$</span> iris scan . --severity high</pre>
+            </div>
+            <p class="figure-note" style="text-align: left">
+              Requires Go 1.27+ only when building from source.
+            </p>
+          </div>
+
+          <div>
+            <ol class="steps">
+              <li>
+                <span class="num">01</span>
+                <div>
+                  <h3>Install the binary</h3>
+                  <p>The script verifies the checksum before writing to disk.</p>
+                  <code>curl -fsSL https://cdn.pixelcity.dev/iris/install.sh | sh</code>
+                </div>
+              </li>
+              <li>
+                <span class="num">02</span>
+                <div>
+                  <h3>Scan locally</h3>
+                  <p>Choose scanners and a severity floor. Nothing is uploaded.</p>
+                  <code>iris scan . --scanner sast,sca,secrets</code>
+                </div>
+              </li>
+              <li>
+                <span class="num">03</span>
+                <div>
+                  <h3>Wire it into CI</h3>
+                  <p>Emit SARIF or JUnit and let the exit code gate the merge.</p>
+                  <code>iris scan . --format sarif --output results.sarif</code>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="note" style="margin-top: 28px">
+          <strong>Scope, honestly.</strong> Iris reports potential issues to help you investigate and
+          remediate. A clean scan is not a guarantee of security or compliance. Only scan systems you
+          own or are authorized to test. Built-in rule coverage is intentionally limited.
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <img src="/assets/iris-logo.svg" alt="" width="28" height="28" />
+            <div>
+              <strong>Iris</strong>
+              <span>Open-source security scanning by Pixelcity.</span>
+            </div>
+          </div>
+          <nav class="footer-links" aria-label="Footer">
+            <div>
+              <strong>Product</strong>
+              <a href="#scanners">Scanners</a>
+              <a href="#local">Local-first</a>
+              <a href="#install">Install</a>
+              <a href="https://pixelcity.top/docs/iris">Documentation</a>
+            </div>
+            <div>
+              <strong>Source</strong>
+              <a href="https://github.com/Pixelcity-dev/iris">GitHub</a>
+              <a href="https://github.com/Pixelcity-dev/iris/releases">Releases</a>
+              <a href="https://github.com/Pixelcity-dev/iris/issues">Issues</a>
+              <a href="https://github.com/Pixelcity-dev/iris/blob/main/LICENSE">Apache-2.0</a>
+            </div>
+            <div>
+              <strong>Pixelcity</strong>
+              <a href="/">Lab</a>
+              <a href="/rig/">Rig</a>
+              <a href="https://pixelcity.dev">pixelcity.dev</a>
+            </div>
+          </nav>
+        </div>
+        <p class="footer-legal">
+          Apache-2.0 licensed. Copyright 2026 Pixelcity. Iris is a security tool, not a warranty.
+          Scan only systems you own or are authorized to test.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

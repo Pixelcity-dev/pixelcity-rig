@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pixelcity Lab — Rig and Iris</title>
+    <meta name="description" content="Pixelcity Lab: Pixelcity Rig for NVIDIA GPU control on Linux, and Iris for local-first security scanning." />
+    <meta name="theme-color" content="#0b0c0e" />
+    <link rel="canonical" href="https://lab.pixelcity.dev/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Pixelcity Lab" />
+    <meta property="og:description" content="Native Linux GPU control and local-first security scanning." />
+    <meta property="og:url" content="https://lab.pixelcity.dev/" />
+    <meta property="og:image" content="https://lab.pixelcity.dev/assets/rig-dashboard.png" />
+    <link rel="icon" href="/assets/rig-icon.png" />
+    <link rel="stylesheet" href="/assets/site.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">
+          <img src="/assets/rig-icon.png" alt="" width="34" height="34" />
+          <span>
+            <strong>Pixelcity Lab</strong>
+            <small>Tools we build for ourselves</small>
+          </span>
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <a href="/rig/">Rig</a>
+          <a href="/iris/">Iris</a>
+          <a href="https://github.com/Pixelcity-dev">GitHub</a>
+          <a class="nav-cta" href="https://pixelcity.dev">
+            pixelcity.dev
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M4 12 12 4M6 4h6v6" />
+            </svg>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="wrap hub-hero">
+        <p class="kicker">Pixelcity Lab</p>
+        <h1>Two tools.<br /><span class="accent">No accounts.</span></h1>
+        <p class="lede">
+          Native Linux GPU control and local-first security scanning. Both are built in the open,
+          run on your machine, and keep their data there.
+        </p>
+      </section>
+
+      <section class="wrap products" aria-label="Products">
+        <a class="product" href="/rig/">
+          <div class="product-media">
+            <img
+              src="/assets/rig-dashboard.png"
+              width="1440"
+              height="900"
+              alt="Pixelcity Rig dashboard with live GPU telemetry"
+            />
+          </div>
+          <div class="product-body">
+            <span>NVIDIA · Linux</span>
+            <h2>Pixelcity Rig</h2>
+            <p>
+              Live telemetry, power and clock control, fan targets, MangoHud profiles, driver checks
+              and your Steam library. One native app, no telemetry.
+            </p>
+            <span class="arrow">Explore Rig →</span>
+          </div>
+        </a>
+
+        <a class="product" href="/iris/">
+          <div class="product-media">
+            <img
+              src="/assets/iris-scan.svg"
+              width="1040"
+              height="598"
+              alt="Illustrative Iris security scan output"
+            />
+          </div>
+          <div class="product-body">
+            <span>Security · Apache-2.0</span>
+            <h2>Iris</h2>
+            <p>
+              Secret scanning, SAST, dependency inventory, IaC, Dockerfile checks, authorized web
+              scans and SARIF output in one static Go binary.
+            </p>
+            <span class="arrow">Explore Iris →</span>
+          </div>
+        </a>
+      </section>
+
+      <section class="section section-line wrap">
+        <div class="privacy-panel">
+          <p class="eyebrow">The shared rule</p>
+          <h2>Your machine, your data.</h2>
+          <p class="lede">
+            Neither tool needs an account to work. There is no advertising, no analytics SDK and no
+            remote control plane. Source is public; builds are published here; nothing else phones
+            home.
+          </p>
+          <div class="actions" style="margin-bottom: 0">
+            <a class="btn btn-small" href="https://github.com/Pixelcity-dev/pixelcity-rig">Rig source</a>
+            <a class="btn btn-small" href="https://github.com/Pixelcity-dev/iris">Iris source</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <img src="/assets/rig-icon.png" alt="" width="28" height="28" />
+            <div>
+              <strong>Pixelcity Lab</strong>
+              <span>Independent software by Pixelcity.</span>
+            </div>
+          </div>
+          <nav class="footer-links" aria-label="Footer">
+            <div>
+              <strong>Products</strong>
+              <a href="/rig/">Pixelcity Rig</a>
+              <a href="/iris/">Iris</a>
+            </div>
+            <div>
+              <strong>Source</strong>
+              <a href="https://github.com/Pixelcity-dev/pixelcity-rig">Rig on GitHub</a>
+              <a href="https://github.com/Pixelcity-dev/iris">Iris on GitHub</a>
+            </div>
+            <div>
+              <strong>Pixelcity</strong>
+              <a href="https://pixelcity.dev">pixelcity.dev</a>
+            </div>
+          </nav>
+        </div>
+        <p class="footer-legal">
+          Copyright 2026 Pixelcity. Pixelcity Rig is MIT licensed and independent of NVIDIA. Iris is
+          Apache-2.0 licensed. Test only systems you own or are authorized to test.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
